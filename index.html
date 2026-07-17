@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鹦鹉饲养手册 · 全面详尽版</title>
+<style>
+  :root{
+    --green:#2f8f6b; --green-d:#236b50; --green-l:#e7f4ee;
+    --orange:#e2913a; --orange-l:#fbeeda;
+    --coral:#d9694e; --coral-l:#fbe6e0;
+    --blue:#3a7ca5; --blue-l:#e4eef4;
+    --ink:#26312c; --muted:#5f6d66; --line:#e2e8e4;
+    --paper:#fbfaf6; --card:#ffffff;
+    --shadow:0 1px 3px rgba(20,40,30,.06),0 6px 20px rgba(20,40,30,.05);
+    --radius:14px;
+    --sans:"Segoe UI",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.8;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--green-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Layout */
+  .wrap{display:flex;max-width:1280px;margin:0 auto;gap:0}
+  nav.toc{position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;width:290px;flex:0 0 290px;
+    padding:26px 16px 60px 24px;border-right:1px solid var(--line);background:linear-gradient(180deg,#fdfdfb,#f6f5ef)}
+  nav.toc .brand{font-weight:800;font-size:18px;color:var(--green-d);margin-bottom:4px;letter-spacing:.5px}
+  nav.toc .brand small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+  nav.toc ol{list-style:none;margin:18px 0 0;padding:0;counter-reset:sec}
+  nav.toc > ol > li > a{counter-increment:sec}
+  nav.toc > ol > li > a::before{content:counter(sec) ". ";color:var(--orange);font-weight:700}
+  nav.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);font-size:14px;font-weight:600}
+  nav.toc a:hover{background:var(--green-l);text-decoration:none}
+  nav.toc ul{list-style:none;margin:2px 0 8px;padding:0 0 0 16px}
+  nav.toc ul a{font-weight:500;font-size:13px;color:var(--muted);padding:4px 10px}
+  main{flex:1 1 auto;min-width:0;padding:0 46px 120px;max-width:900px}
+
+  /* Hero */
+  header.hero{margin:0 -46px 40px;padding:64px 46px 54px;
+    background:radial-gradient(1200px 400px at 20% -10%,#3fae82 0%,var(--green) 45%,var(--green-d) 100%);
+    color:#fff;position:relative;overflow:hidden}
+  header.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:260px;height:260px;
+    background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 60%);border-radius:50%}
+  header.hero .kicker{font-size:13px;letter-spacing:4px;text-transform:uppercase;opacity:.85;font-weight:600}
+  header.hero h1{font-size:40px;margin:12px 0 10px;line-height:1.25;font-weight:800;letter-spacing:1px}
+  header.hero p{font-size:16px;max-width:640px;opacity:.94;margin:0}
+  header.hero .meta{margin-top:24px;font-size:12.5px;opacity:.8;border-top:1px solid rgba(255,255,255,.25);padding-top:14px}
+
+  /* Sections */
+  section{margin:0 0 54px;scroll-margin-top:20px}
+  h2{font-size:26px;color:var(--green-d);margin:48px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--green-l);font-weight:800;display:flex;align-items:center;gap:12px}
+  h2 .num{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--green);color:#fff;font-size:17px;display:inline-flex;align-items:center;justify-content:center;font-weight:800}
+  h3{font-size:19.5px;color:var(--ink);margin:32px 0 8px;font-weight:700}
+  h4{font-size:16.5px;color:var(--green-d);margin:22px 0 6px;font-weight:700}
+  p{margin:10px 0}
+  .lead{font-size:17.5px;color:var(--muted)}
+  ul.body,ol.body{margin:10px 0;padding-left:22px}
+  ul.body li,ol.body li{margin:7px 0}
+  strong{color:var(--ink)}
+
+  /* Cards & callouts */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin:18px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}
+  .grid .card{margin:0}
+  .callout{border-radius:12px;padding:14px 18px 14px 46px;margin:18px 0;position:relative;font-size:15px}
+  .callout::before{position:absolute;left:16px;top:13px;font-size:18px;line-height:1}
+  .callout.warn{background:var(--coral-l);border:1px solid #f0c4b8}
+  .callout.warn::before{content:"⚠️"}
+  .callout.warn b{color:var(--coral)}
+  .callout.tip{background:var(--green-l);border:1px solid #c6e6d6}
+  .callout.tip::before{content:"🌱"}
+  .callout.note{background:var(--blue-l);border:1px solid #c2dced}
+  .callout.note::before{content:"📌"}
+  .callout.danger{background:#fbe0dc;border:1px solid #eeb1a8}
+  .callout.danger::before{content:"🚫"}
+
+  /* Tables */
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--line);box-shadow:var(--shadow)}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff;min-width:520px}
+  th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{background:var(--green);color:#fff;font-weight:700;position:sticky;top:0;font-size:14px}
+  tbody tr:nth-child(even){background:#f8faf8}
+  tbody tr:hover{background:var(--green-l)}
+  td .pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:700}
+  .pill.easy{background:var(--green-l);color:var(--green-d)}
+  .pill.mid{background:var(--orange-l);color:#a3651a}
+  .pill.hard{background:var(--coral-l);color:var(--coral)}
+
+  /* Checklists */
+  .check{list-style:none;padding:0;margin:14px 0}
+  .check li{padding:8px 8px 8px 34px;position:relative;border-bottom:1px dashed var(--line)}
+  .check li::before{content:"✓";position:absolute;left:8px;top:8px;color:var(--green);font-weight:800}
+
+  /* Species tag chips */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:13px;color:var(--muted)}
+
+  .anatomy{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+  .anatomy .card{padding:14px 16px}
+  .anatomy h4{margin:0 0 4px}
+  .anatomy p{margin:0;font-size:13.5px;color:var(--muted)}
+
+  footer.foot{margin:60px -46px 0;padding:34px 46px;background:var(--green-d);color:#dbeee4;font-size:13.5px}
+  footer.foot b{color:#fff}
+  footer.foot a{color:#bfe6d4}
+
+  .toc-toggle{display:none}
+  @media(max-width:900px){
+    nav.toc{display:none}
+    main{padding:0 20px 80px}
+    header.hero{margin:0 -20px 30px;padding:44px 20px 38px}
+    header.hero h1{font-size:29px}
+    footer.foot{margin:50px -20px 0;padding:28px 20px}
+    .toc-toggle{display:block;position:fixed;right:16px;bottom:16px;z-index:50;background:var(--green);color:#fff;border:none;
+      width:54px;height:54px;border-radius:50%;font-size:22px;box-shadow:var(--shadow);cursor:pointer}
+    nav.toc.open{display:block;position:fixed;inset:0;z-index:60;width:100%;height:100%;background:#fff}
+  }
+  @media print{
+    nav.toc,.toc-toggle{display:none}
+    main{max-width:100%;padding:0}
+    header.hero{background:var(--green-d)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" id="toc">
+  <div class="brand">🦜 鹦鹉饲养手册<small>PARROT CARE HANDBOOK</small></div>
+  <ol>
+    <li><a href="#s1">认识鹦鹉与养前须知</a>
+      <ul><li><a href="#s1-1">鹦鹉是什么样的动物</a></li><li><a href="#s1-2">分类与常见家养种</a></li><li><a href="#s1-3">身体构造</a></li><li><a href="#s1-4">寿命与终生承诺</a></li></ul></li>
+    <li><a href="#s2">选购与迎接准备</a>
+      <ul><li><a href="#s2-1">如何挑选适合自己的鹦鹉</a></li><li><a href="#s2-2">挑选健康个体</a></li><li><a href="#s2-3">迎接前的准备清单</a></li></ul></li>
+    <li><a href="#s3">笼具与居住环境</a>
+      <ul><li><a href="#s3-1">笼子与栖木</a></li><li><a href="#s3-2">摆放与温度管理</a></li><li><a href="#s3-3">日光浴</a></li><li><a href="#s3-4">洗澡与清洁</a></li></ul></li>
+    <li><a href="#s4">饮食与营养</a>
+      <ul><li><a href="#s4-1">主食：种子与滋养丸</a></li><li><a href="#s4-2">副食与保健品</a></li><li><a href="#s4-3">危险食物（禁食清单）</a></li><li><a href="#s4-4">饮水与喂食管理</a></li></ul></li>
+    <li><a href="#s5">日常照护</a>
+      <ul><li><a href="#s5-1">放风与运动</a></li><li><a href="#s5-2">体重管理</a></li><li><a href="#s5-3">换羽与修剪</a></li></ul></li>
+    <li><a href="#s6">行为、心情与训练</a>
+      <ul><li><a href="#s6-1">肢体语言与叫声</a></li><li><a href="#s6-2">发情期</a></li><li><a href="#s6-3">问题行为</a></li><li><a href="#s6-4">互动与训练</a></li></ul></li>
+    <li><a href="#s7">繁殖与手养雏鸟</a>
+      <ul><li><a href="#s7-1">繁殖基础</a></li><li><a href="#s7-2">育雏环境：温湿度</a></li><li><a href="#s7-3">配方奶与喂食</a></li><li><a href="#s7-4">断奶</a></li></ul></li>
+    <li><a href="#s8">健康管理与疾病防治</a>
+      <ul><li><a href="#s8-1">每日健康观察</a></li><li><a href="#s8-2">何时该就医</a></li><li><a href="#s8-3">常见疾病一览</a></li><li><a href="#s8-4">鹦鹉热与人畜共患</a></li><li><a href="#s8-5">家庭急救</a></li></ul></li>
+    <li><a href="#s9">速查附录</a>
+      <ul><li><a href="#s9-1">常见品种速查表</a></li><li><a href="#s9-2">危险物品速查</a></li><li><a href="#s9-3">健康自查清单</a></li><li><a href="#s9-4">参考书目</a></li></ul></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">全面详尽版 · 通用饲养指南</div>
+  <h1>鹦鹉饲养手册</h1>
+  <p>从认识鹦鹉、选购准备，到饮食、环境、行为、繁殖与疾病防治的系统整理。本手册面向常见家养鹦鹉，帮助饲主科学、负责任地照顾好陪伴自己多年的鸟宝。</p>
+  <div class="meta">内容综合整理自 8 本鹦鹉／观赏鸟饲养与兽医专著 · 详见文末参考书目 · 供学习参考，具体医疗请以执业禽鸟兽医诊断为准</div>
+</header>
+
+<!-- ================= SECTION 1 ================= -->
+<section id="s1">
+  <h2><span class="num">1</span>认识鹦鹉与养前须知</h2>
+  <p class="lead">养鹦鹉之前，最重要的不是买笼子，而是先理解你要迎接的是一种怎样的生命。鹦鹉聪明、情感丰富、寿命远比多数人想象得长——把这些先想清楚，才谈得上把它养好。</p>
+
+  <h3 id="s1-1">1.1　鹦鹉是什么样的动物</h3>
+  <p>鹦鹉是鸟纲鹦形目（Psittaciformes）的一大类鸟，全世界约有 <strong>330～350 种</strong>，多数分布于南半球的热带与亚热带地区。它们最显著的特征是<strong>向下弯曲的钩状喙、对生的脚趾（两趾向前、两趾向后，便于抓握与攀爬）、以及灵活的舌头</strong>。许多种类色彩艳丽、能模仿声音甚至人类语言，性情聪慧亲人，因此很早就成为人类亲近的伴侣动物。</p>
+  <p>但"聪明亲人"的另一面是：鹦鹉<strong>心思细腻、情感需求高</strong>。它们是高度社会化的群居动物，长期缺乏陪伴、互动和环境刺激，容易产生孤单、焦虑，甚至发展出啄羽、尖叫等行为问题。因此有兽医反复强调：如果只是图"鸟很小好养""不用遛"这种轻松，反而不太适合养鹦鹉。</p>
+  <div class="callout note"><b>先建立三个基本认知：</b>① 鹦鹉是需要长期陪伴与互动的社会性动物；② 它体型娇小、比多数动物更敏感，病情易被忽视且"就医时往往为时已晚"；③ 它可能陪伴你十几年乃至数十年。</div>
+
+  <h3 id="s1-2">1.2　分类与常见家养种</h3>
+  <p>鹦形目在分类上分为两大科：</p>
+  <ul class="body">
+    <li><strong>凤头鹦鹉科（Cacatuidae）</strong>——头顶有明显冠羽，按羽色又分为黑凤头、白凤头、以及<strong>鸡尾鹦鹉（玄凤）</strong>三个亚科。羽色以黑、白、灰、粉为主，缺少蓝色和绿色。</li>
+    <li><strong>鹦鹉科（Psittacidae）</strong>——种类最多（约 329 种），按食性与觅食行为再分为<strong>吸蜜鹦鹉亚科</strong>（舌尖有刷状乳突，以花蜜花粉为食）和<strong>一般鹦鹉亚科</strong>（下含彼斯奎氏、澳洲草原、亚洲、非洲、新热带等九个族群）。我们熟悉的虎皮、金刚、亚马逊等都属于此科。</li>
+  </ul>
+  <p>对家庭饲养者来说，更实用的是按体型与照顾难度来认识常见品种（详细数据见<a href="#s9-1">附录速查表</a>）：</p>
+  <div class="grid">
+    <div class="card"><h4>小型 · 新手友好</h4><p style="color:var(--muted);font-size:14px;margin:6px 0 0">虎皮鹦鹉、玄凤鹦鹉、牡丹／桃面爱情鹦鹉、横斑鹦鹉。体型小、食量小、叫声相对可控，适合公寓与初次饲养。</p></div>
+    <div class="card"><h4>中型 · 需更多互动</h4><p style="color:var(--muted);font-size:14px;margin:6px 0 0">和尚鹦鹉、绿颊／太阳锥尾鹦鹉、塞内加尔鹦鹉、吸蜜鹦鹉。个性鲜明、爱玩，部分叫声较大。</p></div>
+    <div class="card"><h4>大型 · 高需求高寿命</h4><p style="color:var(--muted);font-size:14px;margin:6px 0 0">非洲灰鹦鹉、亚马逊、折衷、各种凤头与金刚鹦鹉。智力高、力气大、寿命可达数十年，需要极高的时间投入与经验。</p></div>
+  </div>
+
+  <h3 id="s1-3">1.3　认识鹦鹉的身体构造</h3>
+  <p>了解基本身体结构，有助于日常观察健康与理解行为：</p>
+  <div class="anatomy">
+    <div class="card"><h4>喙（鸟嘴）</h4><p>钩状，用于取食、攀爬、玩耍与探索。会持续生长，需靠啃咬磨耗，异常过长或变形提示疾病。</p></div>
+    <div class="card"><h4>鼻孔与蜡膜</h4><p>鼻孔外可见"盖板"结构，防止异物进入鼻腔深处。蜡膜颜色在部分种类可辅助辨别性别。</p></div>
+    <div class="card"><h4>脚与趾甲</h4><p>对生四趾，善抓握攀爬。趾甲会不断生长，笼养个体常需修剪；单脚站立、缩脚常是放松或睡眠姿态。</p></div>
+    <div class="card"><h4>羽毛与脂粉</h4><p>羽毛保温、防水、飞行。玄凤、凤头等会产生"脂粉"帮助清洁羽毛，粉尘较多需注意通风。</p></div>
+    <div class="card"><h4>嗉囊</h4><p>食道下段储存与软化食物的囊袋，尤其在雏鸟喂食中是重要观察点（是否排空、有无酸嗉、烧伤等）。</p></div>
+    <div class="card"><h4>泄殖腔</h4><p>排泄与生殖的共同开口。正常粪便由深色粪、白色尿酸盐与少量尿液组成，其形态是健康的重要指标。</p></div>
+  </div>
+
+  <h3 id="s1-4">1.4　寿命与"养到最后"的承诺</h3>
+  <p>鹦鹉的寿命往往超出想象，这是养前必须认真评估的现实。以下为常见种类的大致寿命区间（个体与饲养条件影响很大）：</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>类型</th><th>代表品种</th><th>大致寿命</th></tr></thead>
+    <tbody>
+      <tr><td>小型</td><td>虎皮鹦鹉</td><td>约 7～15 年</td></tr>
+      <tr><td>中型</td><td>玄凤（鸡尾）鹦鹉</td><td>可超过 20 年</td></tr>
+      <tr><td>中型</td><td>虹彩吸蜜鹦鹉</td><td>约 20 年</td></tr>
+      <tr><td>大型</td><td>非洲灰鹦鹉</td><td>约 30～40 年</td></tr>
+      <tr><td>大型</td><td>粉红凤头鹦鹉（巴丹）</td><td>约 40 年</td></tr>
+      <tr><td>大型</td><td>金刚鹦鹉</td><td>约 40～60 年</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn"><b>养前请务必自问：</b>能否为它规划好未来十几到几十年的生活？是否有稳定的居住条件、时间与经济能力，甚至托付计划？鹦鹉最需要的，是饲主"照顾到最后"的觉悟。</div>
+</section>
+
+<!-- ================= SECTION 2 ================= -->
+<section id="s2">
+  <h2><span class="num">2</span>选购与迎接准备</h2>
+  <p class="lead">选对品种、挑到健康的个体、把家里准备妥当——这三步做好，能大幅减少后续的照护难题与遗憾。</p>
+
+  <h3 id="s2-1">2.1　如何挑选适合自己的鹦鹉</h3>
+  <p>没有"最好养"的鹦鹉，只有"最适合你生活方式"的鹦鹉。选择时综合权衡以下维度：</p>
+  <ul class="body">
+    <li><strong>居住环境与噪音</strong>：公寓、有邻居者优先考虑叫声较小的小型鹦鹉（如虎皮、玄凤、绿颊锥尾）；太阳锥尾、部分凤头与金刚叫声洪亮，不适合隔音差的环境。</li>
+    <li><strong>可投入的时间</strong>：越聪明的大型鹦鹉越需要长时间互动；上班族独居、陪伴时间少，宜选需求较低或考虑成对饲养。</li>
+    <li><strong>寿命与责任年限</strong>：能承担的年限决定了体型上限（见 <a href="#s1-4">1.4</a>）。</li>
+    <li><strong>经验水平</strong>：新手建议从小型、性情温和亲人的品种起步，积累经验后再考虑中大型。</li>
+    <li><strong>预算</strong>：除鸟本身，还要计算笼具、日粮、玩具、日常保健与潜在的兽医费用。</li>
+  </ul>
+  <div class="callout tip"><b>关于"手养鸟 vs 幼鸟"：</b>亲人程度高的手养个体互动性好，但价格较高、需求也高；无论哪种，迎回后都需要耐心建立信任，不要期待立刻亲近。</div>
+
+  <h3 id="s2-2">2.2　挑选健康个体的要点</h3>
+  <p>购买前仔细观察，健康的鹦鹉通常表现为：</p>
+  <div class="grid">
+    <div class="card"><h4>✅ 健康迹象</h4><ul class="body" style="font-size:14px;margin:6px 0 0"><li>精神警觉、活泼好动</li><li>眼睛明亮、无分泌物</li><li>鼻孔干净、对称、不堵塞</li><li>羽毛紧致光滑、干净完整</li><li>呼吸平稳、无张口喘气或异响</li><li>泄殖腔周围干净无粪便黏附</li><li>站立稳、抓握有力、双脚正常</li></ul></div>
+    <div class="card"><h4>⚠️ 警惕信号</h4><ul class="body" style="font-size:14px;margin:6px 0 0"><li>整天蓬松羽毛、缩颈嗜睡</li><li>眼／鼻有分泌物、鼻孔堵塞</li><li>呼吸困难、张口呼吸、有"咯咯"声</li><li>羽毛脏乱、局部缺羽、啄羽痕迹</li><li>泄殖腔脏污、粪便稀薄异常</li><li>体重偏轻、龙骨（胸骨）突出明显</li><li>精神萎靡、对环境无反应</li></ul></div>
+  </div>
+  <div class="callout note"><b>新个体隔离：</b>无论鸟看起来多健康，家中已有鸟时，新鸟都应<strong>先单独隔离饲养一段时间（专业建议可长达数周至 3 个月）</strong>，观察确认无病后再逐步接触，防止交叉传染。</div>
+
+  <h3 id="s2-3">2.3　迎接前的准备清单</h3>
+  <ul class="check">
+    <li><strong>鸟笼</strong>——尺寸足够（能充分展翅、上下活动），横向空间比高度更实用，笼条间距适合品种，材质安全无毒（避免含锌／铅涂层）。</li>
+    <li><strong>栖木</strong>——粗细不一的天然木栖木，帮助足部健康；避免全部使用同一直径的塑料栖木。</li>
+    <li><strong>食盆与水盆</strong>——分开放置，易清洗、稳固不易打翻。</li>
+    <li><strong>日粮</strong>——沿用来源处相同的食物过渡，避免突然换粮造成应激或拒食。</li>
+    <li><strong>玩具</strong>——啃咬类、觅食类玩具，缓解无聊；数量适度并定期更换。</li>
+    <li><strong>保暖设备</strong>——保温灯或宠物加热片（尤其幼鸟、病鸟、冬季）。</li>
+    <li><strong>安全环境</strong>——收好电线、有毒植物、化学品；关好门窗防走失；远离厨房油烟与不粘锅高温。</li>
+    <li><strong>找好禽鸟兽医</strong>——提前确认附近能看鸟的异宠兽医，以备不时之需。</li>
+  </ul>
+</section>
+
+<!-- ================= SECTION 3 ================= -->
+<section id="s3">
+  <h2><span class="num">3</span>笼具与居住环境</h2>
+  <p class="lead">笼子是鸟宝一天中大部分时间所处的空间，环境的舒适度直接关系到它的身心健康。</p>
+
+  <h3 id="s3-1">3.1　笼子与栖木</h3>
+  <p><strong>笼子</strong>应尽量选大，让鹦鹉能充分展翅、攀爬和活动；横向活动空间往往比单纯的高度更有意义。笼条间距要适配品种，避免头部卡住或逃脱。金属材质需确认无锌、无铅等有毒涂层——重金属中毒是笼养鸟的常见隐患。</p>
+  <p><strong>栖木</strong>建议使用<strong>粗细不同的天然木栖木</strong>，让脚趾在不同直径上受力、避免长期压迫同一部位导致脚底病变（趾瘤等）。栖木高度与位置应方便鸟站立休息，同时不遮挡进出。</p>
+  <div class="callout tip"><b>玩具与觅食：</b>鹦鹉很聪明，若笼中没有玩具会相当无聊。提供啃咬、翻找、益智类玩具，并适度轮换，是预防无聊性行为问题的重要手段。</div>
+
+  <h3 id="s3-2">3.2　摆放与温度管理</h3>
+  <p><strong>笼子摆放</strong>：放在通风但不直吹强风、光线充足但非全天暴晒的位置；靠墙一侧能给鸟安全感；避免正对空调、暖气出风口，也要远离厨房（油烟、不粘锅高温分解物对鸟致命）。家中有猫、乌鸦等动物时，务必确保它们无法接近笼子。</p>
+  <p><strong>温度管理</strong>：鹦鹉多来自温暖地区，对温度变化敏感。健康成鸟能适应一定温差，但<strong>幼鸟、老龄鸟、病鸟和体力不佳时要特别保暖</strong>。温度过低会诱发或加重疾病，尤其冬季与昼夜温差大时需借助保温设备维持稳定温度。观察鸟的状态：持续蓬松缩成一团、发抖，常是太冷的信号；张口喘、翅膀张开散热，则可能太热。</p>
+  <div class="callout warn"><b>温度骤变是大忌。</b>无论加温还是降温都应<strong>渐进</strong>，避免突然的冷热刺激。病鸟保温尤其关键，很多情况下适当提高环境温度本身就是重要的辅助治疗。</div>
+
+  <h3 id="s3-3">3.3　日光浴：健康的必需品</h3>
+  <p>适度日光浴对鹦鹉健康不可或缺。最重要的作用是<strong>促进体内合成维生素 D₃，帮助钙质吸收</strong>（预防缺钙、软骨、产蛋障碍等）；此外还能稳定自律神经与荷尔蒙平衡、促进新陈代谢、转换心情。</p>
+  <ul class="body">
+    <li><strong>时长参考</strong>：以每天一次、约 <strong>30 分钟</strong> 为基准即可。</li>
+    <li><strong>关键细节</strong>：紫外线<strong>无法穿透一般玻璃</strong>——隔着玻璃窗晒达不到合成维生素 D 的效果；隔着<strong>纱窗（网眼纱）</strong>则可作为基本方式。最好让鸟直接接触阳光，室内可使用专用的鸟用全光谱／太阳灯替代。</li>
+    <li><strong>安全防护</strong>：户外日光浴时必须有人看护，防止猫、乌鸦等接近；提供阴凉处让鸟可自行避暑，避免中暑；身体状态不佳时不勉强；冬季注意防止接触野鸟传播禽流感。</li>
+  </ul>
+
+  <h3 id="s3-4">3.4　洗澡与日常清洁</h3>
+  <p>鹦鹉爱干净，洗澡能洗去身上的脏污与多余脂粉、驱除部分寄生虫、并帮助缓解压力。洗澡与季节无关，全年都可进行，<strong>但务必使用常温水，冷水或热水都不合适</strong>。可用浅水盆、喷雾或让其在流水下自行沐浴，尊重个体喜好，不强迫。</p>
+  <p><strong>笼内清洁</strong>：每天清理粪便与残食、更换饮水；食水器具定期彻底清洗消毒；底盘垫材保持干燥清洁（潮湿脏污的垫材是细菌、真菌滋生的温床，也是曲霉菌等呼吸道病的诱因）。良好的日常卫生是预防疾病最基础也最有效的措施。</p>
+</section>
+
+<!-- ================= SECTION 4 ================= -->
+<section id="s4">
+  <h2><span class="num">4</span>饮食与营养</h2>
+  <p class="lead">"病从口入"在鹦鹉身上尤其成立。营养不良与错误喂食是笼养鸟众多健康问题的根源，而有些人类食物对鸟是致命的。</p>
+
+  <h3 id="s4-1">4.1　主食：种子 vs 滋养丸</h3>
+  <p>目前家养鹦鹉的主食主要有两大类，各有优劣，理解后再选择或搭配：</p>
+  <div class="grid">
+    <div class="card"><h4>🌾 种子类（谷物混合）</h4>
+      <p style="font-size:14px;color:var(--muted);margin:6px 0">鹦鹉爱吃、接受度高，接近自然采食行为。<strong>缺点</strong>：容易挑食只吃爱吃的高油脂种子（如葵瓜子），导致营养不均、脂肪过高、缺乏维生素与钙质。带壳种子还能保留剥壳的乐趣与咬合锻炼。</p>
+      <p style="font-size:13.5px;margin:6px 0 0"><strong>要点</strong>：不要长期单一喂葵瓜子等高脂种子；注意别被吃剩的壳残渣"骗"了以为食盆还有食物。</p></div>
+    <div class="card"><h4>🟤 滋养丸（配方颗粒）</h4>
+      <p style="font-size:14px;color:var(--muted);margin:6px 0">按营养需求配比制成，营养较全面均衡，能避免挑食，是不少兽医推荐的主食方向。<strong>缺点</strong>：适口性因鸟而异，习惯吃种子的鸟需要耐心转食。</p>
+      <p style="font-size:13.5px;margin:6px 0 0"><strong>转食</strong>：循序渐进，逐步提高滋养丸比例，观察进食与体重，避免因拒食造成健康风险。</p></div>
+  </div>
+
+  <h3 id="s4-2">4.2　副食与保健品</h3>
+  <ul class="body">
+    <li><strong>蔬菜与野菜</strong>：多数深色蔬菜（如青江菜、油菜、胡萝卜、南瓜等）可作为维生素与纤维来源，洗净后适量提供。了解种子的营养价值、搭配新鲜蔬菜有助均衡。</li>
+    <li><strong>水果</strong>：可少量作为零食，但糖分较高，注意控制量。</li>
+    <li><strong>发芽种子（豆苗等）</strong>：营养价值高，是很好的补充。</li>
+    <li><strong>粟穗</strong>：多数鹦鹉喜爱，可作互动零食与奖励，但热量不低，勿过量。</li>
+    <li><strong>矿物质与钙</strong>：墨鱼骨、矿物石、烧盐土（矿物盐）等可补充钙与微量元素，对产蛋母鸟尤为重要。</li>
+    <li><strong>保健砂／维生素</strong>：按需、按说明适量补充，避免过量。</li>
+  </ul>
+  <div class="callout note"><b>控制热量、预防肥胖：</b>笼养鸟运动量有限，容易发胖，进而诱发脂肪瘤、脂肪肝等问题。有经验的饲主会在成年后适度控制食量（如控制高油种子与零食比例）并配合兽医建议——但任何饮食控制都应科学进行，不可盲目节食。</div>
+
+  <h3 id="s4-3">4.3　危险食物与禁食清单</h3>
+  <p>以下食物／物质对鹦鹉有毒或有害，<strong>务必严格避免</strong>：</p>
+  <div class="callout danger"><b>绝对禁止：</b>巧克力（可可碱）、含<strong>咖啡因</strong>饮品（咖啡、茶）、<strong>酒精</strong>、<strong>牛油果／鳄梨</strong>、洋葱与大葱蒜类、<strong>盐分高的加工食品</strong>（食盐中毒可致命）、含糖高油的人类零食。</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>类别</th><th>危险物</th><th>风险说明</th></tr></thead>
+    <tbody>
+      <tr><td>食物</td><td>巧克力、咖啡、茶、酒精</td><td>可可碱、咖啡因、酒精对鸟神经与心脏毒性强</td></tr>
+      <tr><td>食物</td><td>牛油果（鳄梨）</td><td>对多种鸟类有毒，可致急性死亡</td></tr>
+      <tr><td>食物</td><td>洋葱、大蒜、葱</td><td>破坏红细胞，引起中毒</td></tr>
+      <tr><td>食物</td><td>高盐／加工食品</td><td>鸟对钠极敏感，易致食盐中毒</td></tr>
+      <tr><td>食物</td><td>苹果核、部分果核</td><td>含微量氰苷，避免误食核仁</td></tr>
+      <tr><td>环境</td><td>不粘锅（含氟涂层）高温</td><td>过热分解出的气体（铁氟龙中毒）可致鸟迅速死亡</td></tr>
+      <tr><td>环境</td><td>含铅／锌的金属、油漆</td><td>啃咬导致重金属中毒</td></tr>
+      <tr><td>环境</td><td>杀虫剂、香薰、烟雾</td><td>鸟呼吸系统极敏感，气雾类物质易中毒</td></tr>
+      <tr><td>植物</td><td>多种观赏植物</td><td>不少家养植物对鸟有毒，放风时需隔离</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="s4-4">4.4　饮水与喂食管理</h3>
+  <ul class="body">
+    <li><strong>清洁饮水</strong>：每天更换新鲜饮水，水器每日清洗，防止细菌与念珠菌滋生。</li>
+    <li><strong>定量观察</strong>：留意每日进食与饮水量的变化——食欲、饮水骤变常是疾病的早期信号。</li>
+    <li><strong>换粮渐进</strong>：任何饮食调整都应缓慢过渡，突然换食易造成拒食或应激。</li>
+    <li><strong>避免夜间空腹过久</strong>：小型鸟代谢快，尤其病弱个体注意能量供给。</li>
+  </ul>
+</section>
+
+<!-- ================= SECTION 5 ================= -->
+<section id="s5">
+  <h2><span class="num">5</span>日常照护</h2>
+  <p class="lead">规律、细致的日常照护，是让鸟宝长期保持健康活力的基础。</p>
+
+  <h3 id="s5-1">5.1　放风与运动</h3>
+  <p>笼养鹦鹉容易运动不足而发胖，每天应有安全的<strong>笼外放风时间</strong>让它活动、飞行、探索与互动。放风前务必做好环境安全：关好门窗、收好电线与有毒物品、隔离其他宠物、移走危险植物。</p>
+  <div class="callout warn"><b>放风安全提醒：</b>不要在有猫狗的房间放风；即使多鸟感情好，也不建议同时放出多只，以免照顾不及发生意外；家中有小孩时，避免在其活动房间放风，防止踩到、夹到或从窗口逃走。</div>
+
+  <h3 id="s5-2">5.2　体重管理</h3>
+  <p>体重是判断鹦鹉健康最灵敏的指标之一。建议<strong>定期用电子秤称重并记录</strong>，建立个体基线。持续、不明原因的体重下降往往是疾病的早期警讯；异常增重则提示肥胖或饮食失衡。触摸胸部龙骨（胸骨）也能大致判断胖瘦：龙骨过于突出偏瘦，两侧丰满平坦偏胖。</p>
+  <div class="callout tip"><b>建立健康档案：</b>把每周体重、进食、换羽、异常表现等简单记录下来，就医时能为兽医提供宝贵信息，也便于及早发现变化。</div>
+
+  <h3 id="s5-3">5.3　换羽与羽毛、趾甲修剪</h3>
+  <p><strong>换羽</strong>是正常的生理过程，鹦鹉会定期更换旧羽。换羽期营养需求增加、身体较敏感，应保证蛋白质、维生素与钙质，减少应激。注意区分正常换羽（均匀、成对脱换）与异常掉羽或啄羽（局部秃斑、断羽、行为性拔羽）。</p>
+  <p><strong>趾甲与喙</strong>会持续生长。笼养鸟因磨耗不足，趾甲常需修剪；提供不同粗细栖木、啃咬玩具有助自然磨耗。喙异常过长或变形往往提示疾病（如肝病、螨虫、营养问题），应就医而非单纯修剪。</p>
+  <div class="callout note"><b>修剪需谨慎：</b>趾甲与喙内有血管神经，修剪不当会出血疼痛。不确定时交由兽医或有经验者操作，并备好止血用品。</div>
+</section>
+
+<!-- ================= SECTION 6 ================= -->
+<section id="s6">
+  <h2><span class="num">6</span>行为、心情与训练</h2>
+  <p class="lead">鹦鹉用叫声、肢体动作和行为表达喜怒哀乐。读懂它们，是建立信任、减少问题行为的关键。</p>
+
+  <h3 id="s6-1">6.1　肢体语言与叫声解读</h3>
+  <p>鹦鹉是情感丰富、内心细腻的动物，会用<strong>叫声</strong>表达内心的满足或不满：</p>
+  <ul class="body">
+    <li><strong>表达喜悦／撒娇</strong>：轻柔的"啾啾""pyu ro ro"等声音、蹭人、放松理羽，多是心情好、信任你的表现。</li>
+    <li><strong>表达不悦／警告</strong>：低吼"呜～"、"ke ke ke"，强烈愤怒时发出尖锐的"嘎！"——提示它感到不满或受威胁，应停止让它不适的行为。</li>
+    <li><strong>寂寞呼唤</strong>：不停呼叫、"哔—哔—"，常是想要陪伴、"不要走"的表达。</li>
+  </ul>
+  <p>常见肢体信号：<strong>羽毛紧贴、身体前倾、张嘴</strong>——警戒或不满；<strong>蓬松羽毛后抖动、单脚站立、磨喙</strong>——放松舒适；<strong>假装洗澡的动作</strong>——想洗澡的暗示；瞳孔快速缩放（放大缩小）常伴随兴奋或情绪激动，此时不宜强行触碰。</p>
+  <div class="callout tip"><b>尊重"讨厌"：</b>鹦鹉爱憎分明，会因声音太大、动作粗鲁、被忽视等而讨厌某人或某事。遇到它明显抗拒时保持距离、不勉强亲近，才是维系关系的正确方式；长期被忽视或在叛逆期／发情期，可能变得具攻击性。</div>
+
+  <h3 id="s6-2">6.2　发情期的理解与管理</h3>
+  <p>性成熟后的鹦鹉会周期性发情。发情期个性可能变化：更黏人或更暴躁、领地性增强、鸣叫增多、出现求偶与筑巢行为、母鸟可能产下未受精蛋。理解这是自然生理现象，避免不必要的责怪。</p>
+  <p><strong>管理要点</strong>：避免过度抚摸背部与尾部等刺激发情的部位；控制光照时长（过长日照易诱发发情）；移除易被当作巢穴的隐蔽暗处与筑巢材料；调整饮食避免过度营养。过度、频繁发情不利健康（尤其母鸟的产蛋负担、卵阻塞风险），必要时咨询兽医。</p>
+
+  <h3 id="s6-3">6.3　常见问题行为</h3>
+  <div class="grid">
+    <div class="card"><h4>啄羽／拔羽</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">成因复杂：无聊、压力、孤单、营养缺乏、皮肤病或寄生虫、内科疾病等。需先排查医学原因，再改善环境丰容与陪伴。</p></div>
+    <div class="card"><h4>过度尖叫</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">多为求关注、寂寞或作息紊乱。避免"一叫就回应"强化行为，规律作息、充足互动与觅食玩具有帮助。</p></div>
+    <div class="card"><h4>咬人</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">常源于恐惧、领地、发情或误读信号。观察诱因、避免强迫，用正向方式重建信任，切忌打骂。</p></div>
+  </div>
+  <div class="callout note"><b>行为问题先排查健康与环境：</b>许多"坏习惯"背后是身体不适或需求未被满足。改善环境（丰容、陪伴、作息、饮食）通常比纠正行为本身更有效。</div>
+
+  <h3 id="s6-4">6.4　互动与基础训练</h3>
+  <p>用耐心和正向激励（奖励零食如粟穗、温和的语气）建立信任。基础可从"上手（step up）"开始，循序渐进。训练宜短时、多次、以鸟愉快为前提；绝不使用惩罚或恐吓。对聪明的中大型鹦鹉，益智觅食与技巧训练还能有效缓解无聊、减少问题行为。</p>
+  <div class="callout tip"><b>多鸟饲养：</b>同时养多只时优先选择个性相合的个体；引入新鸟要先隔离、再逐步让彼此隔笼相邻熟悉。养同种鸟并让雏鸟从小一起长大，有助它们学会同类间的沟通、活出健康的"鸟生"。</div>
+</section>
+
+<!-- ================= SECTION 7 ================= -->
+<section id="s7">
+  <h2><span class="num">7</span>繁殖与手养雏鸟</h2>
+  <p class="lead">手养雏鸟是专业性很强、风险也高的工作。本章整理关键原则与硬指标，但强烈建议新手在有经验者或兽医指导下进行。</p>
+
+  <h3 id="s7-1">7.1　繁殖基础</h3>
+  <p>繁殖需具备性成熟、健康、配对成功的亲鸟，以及安全的巢箱与稳定环境。<strong>亲鸟育雏</strong>通常是更省心、也更有利于雏鸟学会同类行为的方式；<strong>人工手养</strong>则能提高亲人度，但极耗人力且风险高。业内也强调：以"共同养育"（亲鸟养育数天后再接手）兼顾亲人与健康，往往是理想折中。</p>
+  <div class="callout warn"><b>理性看待繁殖：</b>随意繁殖会带来后代健康、弃养与遗传问题。缺乏经验、设备与销路时，不建议贸然繁殖。</div>
+
+  <h3 id="s7-2">7.2　育雏环境：温度与湿度</h3>
+  <p>雏鸟体温调节能力弱，育雏箱的<strong>温度与湿度</strong>是成活的关键，并随日龄递减调整。专业育雏对卫生要求极高——脏污潮湿的垫材是细菌与致命真菌（如曲霉菌）的温床，需严格清洁消毒、保持通风。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>阶段（随日龄）</th><th>核心原则</th></tr></thead>
+    <tbody>
+      <tr><td>刚出壳～前几天（未长羽）</td><td>需最高保温，湿度充足；温度随天数逐步下调</td></tr>
+      <tr><td>针羽期→半羽期</td><td>随羽毛长出逐步降低箱温</td></tr>
+      <tr><td>齐羽（羽毛长齐）</td><td>可过渡到接近常温环境</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout note"><b>为何不给具体数字？</b>不同种类、不同来源雏鸟的适宜温湿度存在差异，且需结合雏鸟实时状态（张口喘＝太热，发抖挤堆＝太冷）微调。请以专业育雏资料与兽医指导的具体数值为准，切勿照搬。</div>
+
+  <h3 id="s7-3">7.3　配方奶与喂食</h3>
+  <ul class="body">
+    <li><strong>配方奶粉</strong>是手养雏鸟最佳的营养来源，按说明冲调，注意<strong>浓度一致性</strong>与<strong>温度适宜</strong>。</li>
+    <li><strong>喂食温度过冷或过热都危险</strong>：过热会烫伤嗉囊（严重可致命），过冷则导致嗉囊排空缓慢、食物滞留发酵（酸嗉囊）。</li>
+    <li><strong>喂食量与频率</strong>随日龄变化，遵循"少量多次→逐步加量减次"的规律，并<strong>观察嗉囊是否正常排空</strong>再喂下一餐。</li>
+    <li>喂食器具（注射器、汤匙、导管等）须清洁消毒，避免交叉感染。</li>
+  </ul>
+  <div class="callout danger"><b>育雏高风险信号：</b>嗉囊长时间不排空、酸嗉囊、误吸（呛入呼吸道）、呼吸异常、脱水、精神萎靡——任何一项都可能迅速危及生命，须立即就医。</div>
+
+  <h3 id="s7-4">7.4　断奶</h3>
+  <p>断奶是雏鸟从配方奶过渡到自主进食的过程，应<strong>顺其自然、循序渐进</strong>，在雏鸟表现出减少乞食、开始尝试啄食固体食物时逐步进行。断奶期体重可能略有下降属正常，但需密切监测，避免过快断奶造成体力不支。断奶期同时是幼鸟建立独立性与心理成长的重要阶段，需要耐心与充足陪伴。</p>
+</section>
+
+<!-- ================= SECTION 8 ================= -->
+<section id="s8">
+  <h2><span class="num">8</span>健康管理与疾病防治</h2>
+  <p class="lead">鹦鹉善于隐藏病情，等到明显异常时往往已较严重。日常细致观察 + 及早就医，是保命的核心原则。</p>
+
+  <h3 id="s8-1">8.1　每日健康观察</h3>
+  <p>把以下观察融入每天的照护，能最早发现问题：</p>
+  <div class="grid">
+    <div class="card"><h4>看粪便</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">正常粪便含成形深色粪、白色尿酸盐与少量尿液。颜色、形态、含水量的持续异常（如稀便、变绿、带血）需警惕。</p></div>
+    <div class="card"><h4>看精神与体态</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">长时间蓬松羽毛、缩颈嗜睡、趴伏、双脚站笼底，都是不适信号。</p></div>
+    <div class="card"><h4>看呼吸</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">张口呼吸、尾巴随呼吸上下摆动、有异响或流鼻涕，提示呼吸道问题。</p></div>
+    <div class="card"><h4>看进食与体重</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">食欲、饮水骤变，体重持续下降，都是重要预警。</p></div>
+    <div class="card"><h4>看羽毛与皮肤</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">局部缺羽、断羽、皮肤红肿、结痂、鼻孔堵塞等异常。</p></div>
+    <div class="card"><h4>看眼鼻口</h4><p style="font-size:14px;color:var(--muted);margin:6px 0 0">分泌物、肿胀、口腔黏膜异常斑点（真菌感染常见）。</p></div>
+  </div>
+
+  <h3 id="s8-2">8.2　何时该就医</h3>
+  <div class="callout warn"><b>出现以下情况，尽快就诊禽鸟兽医：</b>持续蓬松嗜睡、拒食或食欲骤减、明显消瘦、呼吸困难或张口喘、持续拉稀或粪便带血、呕吐反流、抽搐或神经症状（站不稳、头颈扭转）、外伤出血、无法站立。<b>鸟病变化极快，宁可早看，不要观望。</b></div>
+
+  <h3 id="s8-3">8.3　常见疾病一览</h3>
+  <p>下表按类别整理观赏鸟／鹦鹉常见疾病，帮助饲主建立认识框架；<strong>具体诊断与治疗必须交给专业兽医</strong>：</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>类别</th><th>常见疾病</th><th>提示与要点</th></tr></thead>
+    <tbody>
+      <tr><td>病毒性传染病</td><td>新城疫、马立克病、禽痘、法氏囊病、帕氏鹦鹉病（喙羽病）、病毒性肝炎、传染性喉／支气管炎</td><td>传染性强、部分死亡率高；重在预防、隔离、卫生消毒</td></tr>
+      <tr><td>细菌／衣原体等</td><td>大肠杆菌、沙门氏菌、葡萄球菌、巴氏杆菌、结核、绿脓杆菌、<strong>衣原体病（鹦鹉热）</strong>、支原体病、螺旋体、链球菌</td><td>常与卫生、应激、免疫力相关；鹦鹉热可传人（见 8.4）</td></tr>
+      <tr><td>真菌病</td><td>念珠菌病（鹅口疮）、曲霉菌病、发癣菌病、皮肤霉菌病</td><td>多与潮湿、卫生差、免疫低下有关；口腔白斑、呼吸道症状常见</td></tr>
+      <tr><td>寄生虫病</td><td>球虫、毛滴虫、蛔虫、绦虫、多种螨病（红螨、气管螨、鳞足螨等）、羽虱</td><td>影响消化、呼吸、皮肤羽毛；需驱虫与环境处理并行</td></tr>
+      <tr><td>中毒</td><td>食盐中毒、重金属（铅／锌）中毒、杀虫剂中毒、植物中毒、黄曲霉毒素、肉毒梭菌、<strong>铁氟龙（不粘锅）中毒</strong></td><td>多为环境与饮食管理不当所致，重在预防（见第 4 章）</td></tr>
+      <tr><td>营养代谢病</td><td>维生素 A／B／D 等缺乏、钙磷缺乏、痛风、<strong>肥胖症</strong>、糖尿病、甲状腺肿</td><td>与长期饮食单一、失衡密切相关；均衡饮食可大幅预防</td></tr>
+      <tr><td>普通／内外科</td><td>鼻炎、支气管炎、肺炎、硬／软嗉病、胃肠炎、便秘、卵黄性腹膜炎、卵阻塞、<strong>啄羽症</strong>、中暑、骨折、趾肿、尾脂腺炎、皮下气肿、肿瘤</td><td>涵盖消化、呼吸、生殖、外伤等；及早发现、对症就医</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="s8-4">8.4　鹦鹉热与人畜共患防护</h3>
+  <p><strong>鹦鹉热（衣原体病）</strong>是需要特别重视的人畜共患病，可由病鸟传染给人（多经呼吸道吸入含病原的尘埃、分泌物）。人感染后可出现类流感、肺炎等症状。防护要点：</p>
+  <ul class="body">
+    <li>引进新鸟先<strong>隔离观察至少约 3 个月</strong>，确认健康再合群。</li>
+    <li>保持笼舍清洁通风，定期消毒；清理粪便、垫材时注意防尘、必要时戴口罩、事后洗手。</li>
+    <li>怀疑病例应及时就医，人若同期出现不适应主动告知医生家中养鸟史。</li>
+    <li>治疗须遵兽医指导（衣原体对四环素类等敏感），<strong>抗生素多为抑制而非杀灭，疗程需足够长</strong>，切勿自行停药。</li>
+  </ul>
+  <div class="callout note"><b>预防大于治疗：</b>多数传染病的最有效防线，是减少应激、搞好清洁卫生、新鸟隔离、以及控制一切可能的传染源。</div>
+
+  <h3 id="s8-5">8.5　家庭急救与就医准备</h3>
+  <ul class="body">
+    <li><strong>保温与安静</strong>：多数生病／受惊的鸟，第一步是提供温暖、安静、昏暗的环境减少应激，适当保温本身就有辅助作用。</li>
+    <li><strong>出血</strong>：趾甲或喙出血可用止血粉；羽管断裂出血、外伤较重应尽快就医。</li>
+    <li><strong>保证能量</strong>：虚弱不食的小型鸟能量储备极低，保温同时尽快就医，勿拖延。</li>
+    <li><strong>就医准备</strong>：用保温、防颠簸的提箱转运；带上近期粪便样本、饮食与体重记录、观察到的症状描述，能帮助兽医快速判断。</li>
+  </ul>
+  <div class="callout warn"><b>切勿自行滥用人用药或偏方。</b>鸟体型小、代谢特殊，剂量与药物选择极敏感，错误用药常比疾病本身更致命。</div>
+</section>
+
+<!-- ================= SECTION 9 ================= -->
+<section id="s9">
+  <h2><span class="num">9</span>速查附录</h2>
+
+  <h3 id="s9-1">9.1　常见家养品种速查表</h3>
+  <p style="color:var(--muted);font-size:14px">数据为一般参考区间，个体与饲养条件影响较大；"新手友好度"为综合体型、叫声、照护难度的相对评估。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>品种</th><th>体型/寿命</th><th>性格特点</th><th>叫声</th><th>新手友好度</th></tr></thead>
+    <tbody>
+      <tr><td>虎皮鹦鹉</td><td>小型 · 约7–15年</td><td>活泼亲人、易饲养</td><td>较小</td><td><span class="pill easy">高</span></td></tr>
+      <tr><td>玄凤（鸡尾）鹦鹉</td><td>中小型 · 20年+</td><td>温和亲人、会吹口哨，有脂粉</td><td>中等</td><td><span class="pill easy">高</span></td></tr>
+      <tr><td>牡丹／桃面爱情鹦鹉</td><td>小型 · 约10–15年</td><td>活泼强势、成对恩爱</td><td>较尖</td><td><span class="pill mid">中</span></td></tr>
+      <tr><td>绿颊锥尾鹦鹉</td><td>中小型 · 约15–25年</td><td>亲人爱玩、相对安静</td><td>中等</td><td><span class="pill mid">中</span></td></tr>
+      <tr><td>太阳锥尾鹦鹉</td><td>中型 · 约20–30年</td><td>色彩艳丽、活泼</td><td><strong>较大</strong></td><td><span class="pill mid">中</span></td></tr>
+      <tr><td>和尚鹦鹉</td><td>中型 · 约20–30年</td><td>聪明爱说话、适应力强</td><td>中–大</td><td><span class="pill mid">中</span></td></tr>
+      <tr><td>虹彩吸蜜鹦鹉</td><td>中型 · 约20年</td><td>活泼亲人、食花蜜果实，软便需勤清理</td><td>中等</td><td><span class="pill mid">中</span></td></tr>
+      <tr><td>粉红凤头鹦鹉（巴丹）</td><td>中大型 · 约40年</td><td>好奇活泼、擅说话，需大量互动</td><td>大</td><td><span class="pill hard">较低</span></td></tr>
+      <tr><td>非洲灰鹦鹉</td><td>大型 · 约30–40年</td><td>智力极高、善模仿、敏感易啄羽</td><td>中等</td><td><span class="pill hard">低</span></td></tr>
+      <tr><td>金刚鹦鹉</td><td>大型 · 约40–60年</td><td>体大力强、聪明，需极高投入</td><td><strong>很大</strong></td><td><span class="pill hard">低</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="s9-2">9.2　危险物品速查</h3>
+  <div class="grid">
+    <div class="card"><h4>🚫 禁喂食物</h4><div class="chips"><span class="chip">巧克力</span><span class="chip">咖啡/茶</span><span class="chip">酒精</span><span class="chip">牛油果</span><span class="chip">洋葱大蒜</span><span class="chip">高盐加工食品</span><span class="chip">果核核仁</span></div></div>
+    <div class="card"><h4>⚠️ 环境危险</h4><div class="chips"><span class="chip">不粘锅高温</span><span class="chip">含铅/锌金属</span><span class="chip">杀虫剂</span><span class="chip">香薰/烟雾</span><span class="chip">有毒植物</span><span class="chip">强风/直晒</span><span class="chip">猫狗接触</span></div></div>
+  </div>
+
+  <h3 id="s9-3">9.3　日常健康自查清单</h3>
+  <ul class="check">
+    <li>精神状态好，活泼警觉，无长时间蓬松嗜睡</li>
+    <li>眼、鼻、口干净，无分泌物或堵塞</li>
+    <li>呼吸平稳，无张口喘、异响或尾部随呼吸摆动</li>
+    <li>羽毛整洁完整，无局部缺羽、断羽、啄羽</li>
+    <li>进食饮水正常，体重稳定（定期称重记录）</li>
+    <li>粪便形态正常，无持续稀便、变色或带血</li>
+    <li>站立有力、双脚正常，泄殖腔周围干净</li>
+    <li>每天日光浴与放风，环境温度稳定、卫生良好</li>
+  </ul>
+  <div class="callout tip"><b>建议：</b>把本清单每天／每周快速过一遍，配合体重记录，能在疾病最早期就捕捉到异常。</div>
+
+  <h3 id="s9-4">9.4　参考书目</h3>
+  <p style="color:var(--muted);font-size:14px">本手册内容综合归纳自以下 8 本鹦鹉／观赏鸟饲养与兽医专著：</p>
+  <ol class="body" style="font-size:14.5px">
+    <li>《世界鹦鹉图鉴（全新美耐版）》蔡锦文 著 — 品种分类与图鉴（收录 2 科 84 属 349 种）</li>
+    <li>《当然问鹦鹉才清楚》石绥崎哲也 监修 — 鹦鹉行为、心情与叫声解读</li>
+    <li>《第一次养鹦鹉就恋爱了》— 入门饲养、品种图鉴与日常照料</li>
+    <li>《观赏鸟病诊疗原色图谱》王增年 主编（中国农业出版社）— 40 余种观赏鸟疾病诊断与防治</li>
+    <li>《鸟医生的养鸟小百科》— 日常照料、饮食、温度、发情、雏鸟与身体构造</li>
+    <li>《鸟类专科兽医监修·鹦鹉》滨本麻衣（Ebisu Bird Clinic）监修 — 行为、Q&A 与饲养要点</li>
+    <li>《鹦鹉零天手养秘籍》Howard Voren & Rick Jordan 著 — 专业手养育雏（温湿度、配方、喂食、断奶）</li>
+    <li>《鹦鹉有话说》— 鹦鹉行为与姿势解读图册</li>
+  </ol>
+</section>
+
+<footer class="foot">
+  <p><b>关于本手册</b>　本手册由 Claude 综合归纳文件夹中 8 本鹦鹉与观赏鸟饲养、兽医专著整理而成，力求准确、结构化地覆盖家养鹦鹉的主要饲养知识。</p>
+  <p><b>重要声明</b>　书中疾病、用药与育雏数据仅供了解与参考。鹦鹉善于隐藏病情，一旦发现异常应尽快就诊于专业禽鸟（异宠）兽医，切勿自行用药延误病情。不同品种、个体差异较大，请结合实际情况灵活调整。</p>
+</footer>
+</main>
+</div>
+
+<button class="toc-toggle" onclick="document.getElementById('toc').classList.toggle('open')">☰</button>
+<script>
+  // close mobile toc after click
+  document.querySelectorAll('#toc a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('toc').classList.remove('open')});
+  });
+</script>
+</body>
+</html>
